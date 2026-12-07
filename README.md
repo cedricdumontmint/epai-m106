@@ -22,3 +22,4 @@ Vos propres travaux vont dans **votre** dépôt personnel, pas ici.
 
 - [`s01`](sessions/s01/)
 - [`s02`](sessions/s02/)
+- [`s03`](sessions/s03/)
