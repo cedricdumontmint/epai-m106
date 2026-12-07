@@ -1,0 +1,64 @@
+# Environnement de TP du m106 : MariaDB + Adminer (PostgreSQL + pgAdmin en profil « complet »).
+# Identifiants de LAB uniquement (voir README.md) — jamais en production.
+# Nom de projet fixe : sans lui, le dossier « labs » donnerait le même nom que celui du m164
+# et les volumes seraient partagés entre les deux cours.
+name: m106
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: m106-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: m106lab
+      MARIADB_DATABASE: veloloc
+      MARIADB_USER: apprenti
+      MARIADB_PASSWORD: m106lab
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./init/mariadb:/docker-entrypoint-initdb.d:ro
+
+  postgres:
+    # Service optionnel, utilisé dès la S01 (exercices optionnels) et au fil du cours :
+    #   docker compose --profile complet up -d
+    profiles: ["complet"]
+    image: postgres:17
+    container_name: m106-postgres
+    environment:
+      POSTGRES_USER: apprenti
+      POSTGRES_PASSWORD: m106lab
+      POSTGRES_DB: veloloc
+    ports:
+      - "5106:5432"    # 5106 : 5432 est souvent déjà pris sur le poste
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init/postgres:/docker-entrypoint-initdb.d:ro
+
+  pgadmin:
+    # Client graphique de PostgreSQL. Serveur à déclarer à la main (hôte postgres, port 5432, base veloloc) :
+    #   docker compose --profile complet up -d   puis   http://localhost:5050
+    profiles: ["complet"]
+    image: dpage/pgadmin4:9
+    container_name: m106-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: apprenti@example.com
+      PGADMIN_DEFAULT_PASSWORD: m106lab
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+  adminer:
+    image: adminer:5
+    container_name: m106-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+    ports:
+      - "8106:8080"    # 8106 : évite le conflit avec d'autres outils qui occupent 8080
+
+volumes:
+  mariadb-data:
+  postgres-data:
+  pgadmin-data:
