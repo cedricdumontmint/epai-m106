@@ -5,9 +5,9 @@ publiés ici, session après session.
 
 ## Avant de commencer
 
-1. Git et Docker installés (voir la session 1). Aucun compte GitHub n'est nécessaire au début ; vous en créerez un à la session 5.
-2. Cloner ce dépôt : `git clone https://github.com/<organisation>/epai-m106.git`
-3. À chaque session : `git pull --no-edit` pour récupérer les nouveaux documents.
+1. Un compte GitHub, Git et Docker installés (voir la session 1).
+2. Cloner ce dépôt : `git clone <url-du-depot>`
+3. À chaque session : `git pull` pour récupérer les nouveaux documents.
 
 ## Organisation
 
@@ -23,3 +23,14 @@ Vos propres travaux vont dans **votre** dépôt personnel, pas ici.
 - [`s01`](sessions/s01/)
 - [`s02`](sessions/s02/)
 - [`s03`](sessions/s03/)
+- [`s04`](sessions/s04/)
+- [`s05`](sessions/s05/)
+- [`s06`](sessions/s06/)
+- [`s07`](sessions/s07/)
+- [`s08`](sessions/s08/)
+- [`s09`](sessions/s09/)
+- [`s10`](sessions/s10/)
+- [`s11`](sessions/s11/)
+- [`s12`](sessions/s12/)
+- [`s13`](sessions/s13/)
+- [`s14`](sessions/s14/)

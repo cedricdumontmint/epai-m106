@@ -1,66 +1,36 @@
--- m106 — Session 03 : fichier de travail
--- Travaillez UNIQUEMENT dans votre base de test (jamais dans veloloc).
--- Consignes : complétez les emplacements « À COMPLÉTER », puis exécutez chaque requête.
--- Écrivez le résultat attendu en commentaire AVANT d'exécuter.
--- PostgreSQL : connectez-vous directement à veloloc_t03 (psql -d veloloc_t03) et ignorez la ligne USE.
+-- m106 — Session 03 : requêtes à compléter
+-- Travaillez dans votre base de test : USE veloloc_t03;  (jamais dans veloloc)
 
 USE veloloc_t03;
 
--- ===== Exercice 1 : clients avec et sans téléphone =====
--- Résultat attendu : ...
--- À COMPLÉTER : COUNT(*) AS total, COUNT(telephone) AS avec_tel
-SELECT ...;
--- Clients sans téléphone : ...
+-- Exercice 1 : nombre total de clients, et nombre de clients avec un téléphone
+-- (écrivez votre requête ici)
 
--- ===== Exercice 2 : statistiques des paiements =====
--- Résultat attendu : ...
--- À COMPLÉTER : n, total, moyenne (arrondie à 2 décimales), moy_brute, min_montant, max_montant
-SELECT ...;
--- Vérification total / n : ...
+-- Exercice 2 : nombre de paiements et somme des montants, par mode de paiement
+-- (écrivez votre requête ici)
 
--- ===== Exercice 3 : locations par statut =====
--- Résultat attendu : ...
--- À COMPLÉTER : statut, COUNT(*) AS nb ; GROUP BY ; ORDER BY
-SELECT ...;
--- Somme des groupes : ...
+-- Exercice 3 : clients ayant au moins 2 locations
+-- (écrivez votre requête ici)
 
--- ===== Exercice 4 : paiements par mode =====
--- Résultat attendu : ...
--- À COMPLÉTER : mode, nb, total, moyenne (arrondie à 2 décimales)
-SELECT ...;
+-- Exercice 4 : nombre, somme, moyenne, minimum et maximum des paiements
+-- (écrivez votre requête ici)
 
--- ===== Exercice 5 : ensemble vide =====
--- Prédiction pour n et total : ...
-SELECT ...;
--- Explication : ...
+-- Exercice 5 : nombre de locations par station_retour_id (alias nb), stations avec
+-- au moins 9 locations seulement (HAVING avec COUNT(*)), triées par nb décroissant (alias)
+-- (écrivez votre requête ici)
 
--- ===== Exercice 6 : la colonne non groupée =====
-SELECT statut, COUNT(*) FROM location;
--- Observation sur MariaDB : ...
--- Observation sur PostgreSQL : ...
--- Pourquoi le résultat de MariaDB est trompeur : ...
--- Correction :
-SELECT ...;
+-- Exercice 6 : locations par station_depart_id ET statut (prédisez le nombre de lignes avant)
+-- (écrivez votre requête ici)
 
--- ===== Exercice 7 : kilométrage par modèle =====
--- Résultat attendu : ...
-SELECT ...;
+-- Exercice 7 : nombre de clients différents par station de départ (COUNT DISTINCT)
+-- (écrivez votre requête ici)
 
--- ===== Exercice 8.1 : modèles avec au moins quatre vélos =====
--- Résultat attendu : ...
-SELECT ...;
+-- Exercice 8 : montant moyen par mode de paiement (alias moyenne), modes avec moyenne > 14
+-- (HAVING avec AVG(montant))
+-- (écrivez votre requête ici)
 
--- ===== Exercice 8.2 : vélos disponibles par modèle =====
--- Résultat attendu : ...
-SELECT ...;
--- Explication : ...
+-- Exercice 9 (défi) : chiffre d'affaires par mode de paiement (alias total), modes avec
+-- total > 200 (HAVING avec SUM), puis le même seuil dans WHERE, puis HAVING avec l'alias (à comparer)
 
--- ===== Exercice 9 (défi) : recette mensuelle =====
--- Prédiction (nombre de mois) : ...
-SELECT ...;
--- Contrôle sans le filtre sur la recette : ...
-
--- ===== Exercice 10 (défi) : trajets fréquents =====
--- Prédiction (nombre de couples) : ...
-SELECT ...;
--- Couple au plus grand écart entre nb et velos, et signification : ...
+-- Exercice 10 (défi) : par station de départ, nb de locations et nb de clients différents,
+-- gardez les stations où le nombre de clients différents est < nb de locations (HAVING avec les deux agrégats)
